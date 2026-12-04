@@ -1,5 +1,7 @@
-# Unreleased
+# 0.13.0
 - Update to Bevy 0.20.1 and require Rust 1.97.1.
+- Port the built-in and example shaders to WESL.
+- Convert custom shaders that use `#import` or `#ifdef` as described in the [Bevy migration guide](https://bevy.org/learn/migration-guides/0-19-to-0-20/#wesl-shaders).
 
 # 0.12.0
 - Update to Bevy 0.19.
