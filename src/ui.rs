@@ -260,7 +260,7 @@ struct SpineUiOwnedBy(Entity);
 type ExternalRenderLayerEntityFilter = (Without<SpineUiOwnedBy>, Without<SpineRenderOwner>);
 
 fn on_external_render_layers_removed(
-    remove: On<Remove, RenderLayers>,
+    remove: On<Remove<RenderLayers>>,
     mut manager: ResMut<SpineUiRenderLayerManager>,
 ) {
     manager.remove_external_entity(remove.entity);

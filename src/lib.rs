@@ -9,7 +9,7 @@ use std::{
 };
 
 use bevy::{
-    asset::{RenderAssetUsages, load_internal_binary_asset},
+    asset::{RenderAssetUsages, load_internal_asset},
     camera::{primitives::Aabb, visibility::RenderLayers},
     image::{ImageAddressMode, ImageFilterMode, ImageSampler, ImageSamplerDescriptor},
     mesh::{Indices, MeshVertexAttribute},
@@ -189,15 +189,9 @@ impl Plugin for SpinePlugin {
         #[cfg(feature = "ui")]
         app.add_plugins(ui::SpineUiPlugin);
 
-        load_internal_binary_asset!(
-            app,
-            SHADER_HANDLE,
-            "spine.wgsl",
-            |bytes: &[u8], path: String| Shader::from_wgsl(
-                std::str::from_utf8(bytes).unwrap().to_owned(),
-                path
-            )
-        );
+        load_internal_asset!(app, SHADER_HANDLE, "spine.wesl", |source, _| {
+            Shader::from_wesl(source, "embedded://bevy_spine/spine.wesl")
+        });
     }
 }
 

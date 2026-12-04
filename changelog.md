@@ -1,3 +1,6 @@
+# Unreleased
+- Update to Bevy 0.20.1 and require Rust 1.97.1.
+
 # 0.12.0
 - Update to Bevy 0.19.
 - Bump minimum Rust toolchain to 1.95.0.

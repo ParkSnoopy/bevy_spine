@@ -1,6 +1,8 @@
 use bevy::mesh::MeshVertexBufferLayoutRef;
 use bevy::shader::ShaderRef;
-use bevy::sprite_render::{AlphaMode2d, Material2d, Material2dKey, Material2dPlugin};
+use bevy::sprite_render::{
+    AlphaMode2d, Material2d, Material2dKey, Material2dPipeline, Material2dPlugin,
+};
 use bevy::{
     ecs::system::{StaticSystemParam, SystemParam},
     prelude::*,
@@ -91,11 +93,11 @@ pub struct MyMaterial {
 
 impl Material2d for MyMaterial {
     fn vertex_shader() -> ShaderRef {
-        "shaders/custom.wgsl".into()
+        "shaders/custom.wesl".into()
     }
 
     fn fragment_shader() -> ShaderRef {
-        "shaders/custom.wgsl".into()
+        "shaders/custom.wesl".into()
     }
 
     fn alpha_mode(&self) -> AlphaMode2d {
@@ -103,6 +105,7 @@ impl Material2d for MyMaterial {
     }
 
     fn specialize(
+        _pipeline: &Material2dPipeline,
         descriptor: &mut RenderPipelineDescriptor,
         layout: &MeshVertexBufferLayoutRef,
         _key: Material2dKey<Self>,
