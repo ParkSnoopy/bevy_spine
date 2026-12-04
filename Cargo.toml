@@ -7,7 +7,7 @@ homepage = "https://github.com/jabuwu/bevy_spine"
 repository = "https://github.com/jabuwu/bevy_spine"
 readme = "readme.md"
 license-file = "LICENSE"
-rust-version = "1.95"
+rust-version = "1.97.1"
 exclude = ["assets/*"]
 
 [features]
